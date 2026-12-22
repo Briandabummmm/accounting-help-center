@@ -1,0 +1,777 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ClearLedger | Accounting Help Center</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --navy: #14283f;
+  --blue: #245b78;
+  --teal: #36a69a;
+  --light: #f4f7f9;
+  --text: #263746;
+  --muted: #71808e;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #fff;
+  color: var(--text);
+}
+
+header {
+  height: 78px;
+  padding: 0 8%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #e8edf0;
+}
+
+.logo {
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -.5px;
+  color: var(--navy);
+}
+
+.logo span {
+  color: var(--teal);
+}
+
+nav {
+  display: flex;
+  gap: 32px;
+}
+
+nav a {
+  color: #526170;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+nav a:hover {
+  color: var(--teal);
+}
+
+.header-button {
+  padding: 12px 19px;
+  background: var(--navy);
+  color: white;
+  border-radius: 5px;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.hero {
+  min-height: 510px;
+  background:
+    radial-gradient(circle at 85% 40%, #dcece9, transparent 35%),
+    linear-gradient(110deg, #f5f8fa, #edf4f5);
+  display: flex;
+  align-items: center;
+  padding: 70px 9%;
+}
+
+.hero-content {
+  max-width: 650px;
+}
+
+.eyebrow {
+  color: var(--teal);
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  margin-bottom: 22px;
+}
+
+.hero h1 {
+  color: var(--navy);
+  font-size: clamp(42px, 6vw, 68px);
+  line-height: 1.08;
+  letter-spacing: -2px;
+  margin-bottom: 22px;
+}
+
+.hero h1 span {
+  color: var(--teal);
+}
+
+.hero p {
+  color: #647381;
+  font-size: 16px;
+  line-height: 1.8;
+  max-width: 510px;
+  margin-bottom: 30px;
+}
+
+.primary-button {
+  display: inline-block;
+  padding: 15px 24px;
+  background: var(--navy);
+  color: white;
+  text-decoration: none;
+  border-radius: 5px;
+  font-size: 13px;
+  font-weight: bold;
+  transition: .25s;
+}
+
+.primary-button:hover {
+  background: var(--teal);
+  transform: translateY(-3px);
+}
+
+.hero-note {
+  margin-top: 25px;
+  color: #75838f;
+  font-size: 12px;
+}
+
+section {
+  padding: 75px 9%;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.section-heading h2 {
+  color: var(--navy);
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+
+.section-heading p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.service-card {
+  background: white;
+  padding: 30px;
+  border: 1px solid #e5ebef;
+  border-radius: 10px;
+  transition: .25s;
+}
+
+.service-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--teal);
+  box-shadow: 0 12px 30px rgba(20,40,63,.07);
+}
+
+.service-icon {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  background: #eaf5f3;
+  color: var(--teal);
+  border-radius: 10px;
+  font-size: 22px;
+  margin-bottom: 22px;
+}
+
+.service-card h3 {
+  color: var(--navy);
+  font-size: 17px;
+  margin-bottom: 12px;
+}
+
+.service-card p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.contact-section {
+  background: var(--navy);
+  text-align: center;
+  color: white;
+}
+
+.contact-section h2 {
+  font-size: 30px;
+  margin-bottom: 15px;
+}
+
+.contact-section p {
+  color: #c4d1db;
+  font-size: 14px;
+  margin-bottom: 25px;
+}
+
+.contact-section a {
+  display: inline-block;
+  background: var(--teal);
+  color: white;
+  text-decoration: none;
+  padding: 14px 25px;
+  border-radius: 5px;
+  font-weight: bold;
+  font-size: 13px;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  font-size: 12px;
+  color: #82909d;
+  background: #101f30;
+}
+
+/* FLOATING HELP BUTTON */
+
+.chat-button {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  width: 62px;
+  height: 62px;
+  border: none;
+  border-radius: 50%;
+  background: var(--teal);
+  color: white;
+  font-size: 27px;
+  cursor: pointer;
+  box-shadow: 0 6px 25px rgba(30,120,110,.35);
+  z-index: 1000;
+  transition: .25s;
+}
+
+.chat-button:hover {
+  transform: scale(1.08);
+  background: #268d83;
+}
+
+/* HELP CENTER POPUP */
+
+.help-panel {
+  position: fixed;
+  right: 25px;
+  bottom: 100px;
+  width: 365px;
+  max-width: calc(100vw - 30px);
+  height: 510px;
+  max-height: calc(100vh - 130px);
+  background: white;
+  border-radius: 13px;
+  box-shadow: 0 12px 50px rgba(15,35,55,.22);
+  z-index: 999;
+  overflow: hidden;
+  display: none;
+  flex-direction: column;
+  animation: panelOpen .25s ease;
+}
+
+.help-panel.open {
+  display: flex;
+}
+
+@keyframes panelOpen {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.help-header {
+  background: var(--navy);
+  color: white;
+  padding: 23px;
+}
+
+.help-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.help-header h2 {
+  font-size: 19px;
+}
+
+.help-header p {
+  color: #c1d1db;
+  font-size: 12px;
+  margin-top: 9px;
+}
+
+.close-help {
+  border: none;
+  color: white;
+  background: transparent;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.help-content {
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.help-search {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #dce4e9;
+  border-radius: 6px;
+  font-size: 13px;
+  outline: none;
+}
+
+.help-search:focus {
+  border-color: var(--teal);
+}
+
+.help-content h3 {
+  color: var(--navy);
+  font-size: 13px;
+  margin: 22px 0 13px;
+}
+
+.category-list {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.category-button {
+  padding: 8px 11px;
+  background: #f0f4f6;
+  color: #526170;
+  border: none;
+  border-radius: 20px;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.category-button.active {
+  background: var(--navy);
+  color: white;
+}
+
+.help-results {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-top: 15px;
+}
+
+.faq-item {
+  border: 1px solid #e7ecef;
+  border-radius: 7px;
+  overflow: hidden;
+}
+
+.faq-question {
+  width: 100%;
+  padding: 13px;
+  display: flex;
+  justify-content: space-between;
+  text-align: left;
+  gap: 10px;
+  color: var(--navy);
+  background: white;
+  border: none;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.faq-answer {
+  display: none;
+  padding: 0 13px 14px;
+  color: #687887;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.faq-item.expanded .faq-answer {
+  display: block;
+}
+
+.no-results {
+  color: var(--muted);
+  font-size: 12px;
+  padding: 15px 0;
+}
+
+.help-bottom {
+  padding: 14px 20px;
+  border-top: 1px solid #e8edf0;
+  font-size: 11px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.help-bottom a {
+  color: var(--teal);
+  font-weight: bold;
+  text-decoration: none;
+}
+
+@media(max-width:750px) {
+  header {
+    padding: 0 5%;
+  }
+
+  nav {
+    display: none;
+  }
+
+  .hero {
+    padding: 65px 7%;
+  }
+
+  section {
+    padding: 55px 7%;
+  }
+
+  .service-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .help-panel {
+    right: 15px;
+    bottom: 88px;
+  }
+
+  .chat-button {
+    right: 17px;
+    bottom: 17px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">CLEAR<span>LEDGER</span></div>
+
+  <nav>
+    <a href="#home">HOME</a>
+    <a href="#services">RESOURCES</a>
+    <a href="#contact">CONTACT</a>
+  </nav>
+
+  <a href="#contact" class="header-button">GET IN TOUCH</a>
+</header>
+
+<div class="hero" id="home">
+  <div class="hero-content">
+    <div class="eyebrow">ACCOUNTING SUPPORT CENTER</div>
+
+    <h1>Clarity for your finances.<br>
+    <span>Support when you need it.</span></h1>
+
+    <p>
+      Find helpful information, explore common accounting
+      questions, and get pointed in the right direction.
+      Everything you need, all in one place.
+    </p>
+
+    <a href="#services" class="primary-button">
+      EXPLORE RESOURCES →
+    </a>
+
+    <div class="hero-note">
+      DEMONSTRATION WEBSITE · SAMPLE INFORMATION
+    </div>
+  </div>
+</div>
+
+<section id="services">
+  <div class="section-heading">
+    <h2>How can we help?</h2>
+    <p>Explore our most popular support topics.</p>
+  </div>
+
+  <div class="service-grid">
+
+    <div class="service-card">
+      <div class="service-icon">▤</div>
+      <h3>Tax Preparation</h3>
+      <p>
+        Learn about the tax preparation process,
+        common documents, and getting organized.
+      </p>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">▦</div>
+      <h3>Bookkeeping</h3>
+      <p>
+        Explore bookkeeping basics, financial records,
+        and helpful organization tips.
+      </p>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">⌂</div>
+      <h3>Small Business</h3>
+      <p>
+        Find general accounting resources and
+        information for business owners.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<section class="contact-section" id="contact">
+  <h2>Still need assistance?</h2>
+  <p>Our support team is here to help point you in the right direction.</p>
+  <a href="mailto:demo@example.com">CONTACT SUPPORT</a>
+</section>
+
+<footer>
+  CLEARLEDGER ACCOUNTING · DEMONSTRATION PROJECT
+  <br>
+  Sample information only. Not financial or tax advice.
+</footer>
+
+<!-- FLOATING CHAT BUTTON -->
+
+<button class="chat-button" id="chatButton"
+  aria-label="Open help center" aria-expanded="false">
+  <span id="chatIcon">✉</span>
+</button>
+
+<!-- HELP CENTER -->
+
+<div class="help-panel" id="helpPanel">
+
+  <div class="help-header">
+    <div class="help-header-row">
+      <h2>How can we help?</h2>
+      <button class="close-help" id="closeHelp"
+        aria-label="Close help center">×</button>
+    </div>
+    <p>Search our help center for quick answers.</p>
+  </div>
+
+  <div class="help-content">
+
+    <input
+      class="help-search"
+      id="helpSearch"
+      type="search"
+      placeholder="Search for a question..."
+      aria-label="Search help questions">
+
+    <h3>BROWSE CATEGORIES</h3>
+
+    <div class="category-list" id="categoryList"></div>
+
+    <h3>POPULAR QUESTIONS</h3>
+
+    <div class="help-results" id="helpResults"></div>
+
+  </div>
+
+  <div class="help-bottom">
+    Need more help? <a href="#contact" id="contactLink">Contact support</a>
+  </div>
+
+</div>
+
+<script>
+const faqs = [
+  {
+    question: "What should I bring to a tax appointment?",
+    category: "Tax Prep",
+    answer: "Preparation requirements vary by situation. A helpful starting point is to organize your income records, expense information, and relevant tax documents. Ask your accountant for a checklist specific to your appointment."
+  },
+  {
+    question: "How does tax preparation work?",
+    category: "Tax Prep",
+    answer: "Tax preparation generally involves gathering relevant records, reviewing the information, preparing a return, and checking it before submission. Your accountant can explain the process for your particular situation."
+  },
+  {
+    question: "When should I organize my tax documents?",
+    category: "Tax Prep",
+    answer: "Keeping your documents organized throughout the year can make tax preparation easier. Store relevant records together and ask your accountant which documents apply to you."
+  },
+  {
+    question: "What is bookkeeping?",
+    category: "Bookkeeping",
+    answer: "Bookkeeping is the process of recording and organizing financial transactions. It helps maintain clear records of business income and expenses."
+  },
+  {
+    question: "How often should business records be updated?",
+    category: "Bookkeeping",
+    answer: "The right schedule depends on the business. Many businesses benefit from maintaining records regularly rather than waiting until the end of the year."
+  },
+  {
+    question: "Why are accurate financial records important?",
+    category: "Bookkeeping",
+    answer: "Accurate records help a business understand its financial activity, organize information, and prepare for reporting and accounting work."
+  },
+  {
+    question: "What accounting records should a small business keep?",
+    category: "Business",
+    answer: "Common records include sales information, expense receipts, invoices, bank records, and payroll documentation where applicable. Requirements vary, so ask an accountant about your business."
+  },
+  {
+    question: "How can I keep business finances organized?",
+    category: "Business",
+    answer: "Keep business and personal records clearly separated, organize receipts and invoices, and maintain consistent financial records. An accountant can help you develop a suitable process."
+  },
+  {
+    question: "When should a small business contact an accountant?",
+    category: "Business",
+    answer: "An accountant can help with planning, record organization, reporting questions, and understanding accounting responsibilities. Reach out when you have questions about your particular business."
+  }
+];
+
+const categories = [
+  "All",
+  "Tax Prep",
+  "Bookkeeping",
+  "Business"
+];
+
+let selectedCategory = "All";
+
+const panel = document.getElementById("helpPanel");
+const chatButton = document.getElementById("chatButton");
+const chatIcon = document.getElementById("chatIcon");
+const searchInput = document.getElementById("helpSearch");
+const results = document.getElementById("helpResults");
+const categoryList = document.getElementById("categoryList");
+
+function renderCategories() {
+  categoryList.innerHTML = categories.map(category => `
+    <button class="category-button ${
+      selectedCategory === category ? "active" : ""
+    }" data-category="${category}">
+      ${category}
+    </button>
+  `).join("");
+}
+
+function renderFAQs() {
+  const search = searchInput.value.toLowerCase().trim();
+
+  const filtered = faqs.filter(faq => {
+    const matchesCategory =
+      selectedCategory === "All" ||
+      faq.category === selectedCategory;
+
+    const matchesSearch =
+      faq.question.toLowerCase().includes(search) ||
+      faq.answer.toLowerCase().includes(search);
+
+    return matchesCategory && matchesSearch;
+  });
+
+  if (filtered.length === 0) {
+    results.innerHTML =
+      '<p class="no-results">No matching questions found. Try another search.</p>';
+    return;
+  }
+
+  results.innerHTML = filtered.map((faq, index) => `
+    <div class="faq-item">
+      <button class="faq-question" aria-expanded="false">
+        <span>${faq.question}</span>
+        <span>+</span>
+      </button>
+      <div class="faq-answer">${faq.answer}</div>
+    </div>
+  `).join("");
+}
+
+function renderHelpCenter() {
+  renderCategories();
+  renderFAQs();
+}
+
+function openHelp() {
+  panel.classList.add("open");
+  chatButton.setAttribute("aria-expanded", "true");
+  chatIcon.textContent = "×";
+  searchInput.focus();
+}
+
+function closeHelp() {
+  panel.classList.remove("open");
+  chatButton.setAttribute("aria-expanded", "false");
+  chatIcon.textContent = "✉";
+}
+
+chatButton.addEventListener("click", () => {
+  if (panel.classList.contains("open")) {
+    closeHelp();
+  } else {
+    openHelp();
+  }
+});
+
+document.getElementById("closeHelp")
+  .addEventListener("click", closeHelp);
+
+searchInput.addEventListener("input", renderFAQs);
+
+categoryList.addEventListener("click", event => {
+  const button = event.target.closest("[data-category]");
+  if (!button) return;
+
+  selectedCategory = button.dataset.category;
+  renderHelpCenter();
+});
+
+results.addEventListener("click", event => {
+  const question = event.target.closest(".faq-question");
+  if (!question) return;
+
+  const item = question.parentElement;
+  const wasOpen = item.classList.contains("expanded");
+
+  results.querySelectorAll(".faq-item").forEach(faq => {
+    faq.classList.remove("expanded");
+    faq.querySelector(".faq-question")
+      .setAttribute("aria-expanded", "false");
+    faq.querySelector(".faq-question span:last-child")
+      .textContent = "+";
+  });
+
+  if (!wasOpen) {
+    item.classList.add("expanded");
+    question.setAttribute("aria-expanded", "true");
+    question.querySelector("span:last-child").textContent = "−";
+  }
+});
+
+document.getElementById("contactLink")
+  .addEventListener("click", closeHelp);
+
+renderHelpCenter();
+</script>
+
+</body>
+</html>
